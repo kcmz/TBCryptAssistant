@@ -40,10 +40,10 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Extract project v0.8
+      - name: Extract project v0.9
         run: |
           mkdir -p source
-          unzip -o TBCryptAssistant-v0.8.zip -d source
+          unzip -o TBCryptAssistant-v0.9.zip -d source
 
       - name: Prepare signing key
         env:
@@ -87,24 +87,24 @@ jobs:
           fi
 
           mkdir -p release
-          cp "$APK" release/TBCryptAssistant-v0.8.apk
+          cp "$APK" release/TBCryptAssistant-v0.9.apk
 
       - name: Verify APK Signature
         run: |
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify \
             --verbose \
             --print-certs \
-            release/TBCryptAssistant-v0.8.apk
+            release/TBCryptAssistant-v0.9.apk
 
       - name: Generate SHA256
         run: |
           cd release
-          sha256sum TBCryptAssistant-v0.8.apk > SHA256.txt
+          sha256sum TBCryptAssistant-v0.9.apk > SHA256.txt
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: TBCryptAssistant-v0.8-APK
+          name: TBCryptAssistant-v0.9-APK
           path: release/
           if-no-files-found: error
 
