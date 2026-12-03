@@ -21,19 +21,14 @@ jobs:
 
       - name: Check Android SDK
         run: |
-          echo "Android SDK: $ANDROID_HOME"
-          ls -la "$ANDROID_HOME"
-
           if [ -f "$ANDROID_HOME/platforms/android-35/android.jar" ] && [ -x "$ANDROID_HOME/build-tools/35.0.0/aapt2" ]; then
             echo "Android SDK 35 is ready"
           else
             SDKMANAGER=$(find "$ANDROID_HOME" -type f -name sdkmanager | head -n 1)
-
             if [ -z "$SDKMANAGER" ]; then
               echo "SDK Manager not found"
               exit 1
             fi
-
             "$SDKMANAGER" "platforms;android-35" "build-tools;35.0.0"
           fi
 
@@ -44,6 +39,12 @@ jobs:
 
       - name: Extract project
         run: unzip -o TBCryptAssistant-v0.1.zip
+
+      - name: Fix Java source
+        run: |
+          FILE=$(find . -name BotService.java | head -n 1)
+          sed -i 's/this::scan/BotService.this::scan/g' "$FILE"
+          echo "Java source fixed"
 
       - name: Build APK
         run: |
