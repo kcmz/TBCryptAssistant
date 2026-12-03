@@ -37,24 +37,41 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Extract project
-        run: unzip -o TBCryptAssistant-v0.1.zip
-
-      - name: Fix Java source
+      - name: Extract project v0.3
         run: |
-          FILE=$(find . -name BotService.java | head -n 1)
-          sed -i 's/this::scan/BotService.this::scan/g' "$FILE"
-          echo "Java source fixed"
+          mkdir -p source
+          unzip -o TBCryptAssistant-v0.3.zip -d source
 
       - name: Build APK
         run: |
-          PROJECT_FILE=$(find . -name settings.gradle -o -name settings.gradle.kts | head -n 1)
+          PROJECT_FILE=$(find source -type f \( -name settings.gradle -o -name settings.gradle.kts \) | head -n 1)
+
+          if [ -z "$PROJECT_FILE" ]; then
+            echo "Gradle project not found"
+            exit 1
+          fi
+
           cd "$(dirname "$PROJECT_FILE")"
-          gradle assembleDebug -Pandroid.useAndroidX=true --stacktrace
+
+          gradle assembleDebug \
+            -Pandroid.useAndroidX=true \
+            --stacktrace
+
+      - name: Prepare APK
+        run: |
+          APK=$(find source -name app-debug.apk | head -n 1)
+
+          if [ -z "$APK" ]; then
+            echo "APK not found"
+            exit 1
+          fi
+
+          mkdir -p release
+          cp "$APK" release/TBCryptAssistant-v0.3.apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: TBCryptAssistant-APK
-          path: '**/build/outputs/apk/debug/*.apk'
+          name: TBCryptAssistant-v0.3-APK
+          path: release/TBCryptAssistant-v0.3.apk
           if-no-files-found: error
