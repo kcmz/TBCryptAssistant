@@ -7,7 +7,7 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     steps:
       - name: Download repository
@@ -19,11 +19,10 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
       - name: Install Android SDK 35
-        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+        run: |
+          echo "$ANDROID_HOME"
+          sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -34,11 +33,14 @@ jobs:
         run: unzip -o TBCryptAssistant-v0.1.zip
 
       - name: Build APK
-        working-directory: TBCryptAssistant
-        run: gradle assembleDebug --stacktrace
+        run: |
+          PROJECT_FILE=$(find . -name settings.gradle -o -name settings.gradle.kts | head -n 1)
+          cd "$(dirname "$PROJECT_FILE")"
+          gradle assembleDebug --stacktrace
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: TBCryptAssistant-APK
-          path: TBCryptAssistant/app/build/outputs/apk/debug/*.apk
+          path: '**/build/outputs/apk/debug/*.apk'
+          if-no-files-found: error
