@@ -37,10 +37,10 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Extract project v0.3
+      - name: Extract project v0.5
         run: |
           mkdir -p source
-          unzip -o TBCryptAssistant-v0.3.zip -d source
+          unzip -o TBCryptAssistant-v0.5.zip -d source
 
       - name: Build APK
         run: |
@@ -67,11 +67,11 @@ jobs:
           fi
 
           mkdir -p release
-          cp "$APK" release/TBCryptAssistant-v0.3.apk
+          cp "$APK" release/TBCryptAssistant-v0.5.apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: TBCryptAssistant-v0.3-APK
-          path: release/TBCryptAssistant-v0.3.apk
+          name: TBCryptAssistant-v0.5-APK
+          path: release/TBCryptAssistant-v0.5.apk
           if-no-files-found: error
