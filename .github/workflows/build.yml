@@ -49,7 +49,7 @@ jobs:
         run: |
           PROJECT_FILE=$(find . -name settings.gradle -o -name settings.gradle.kts | head -n 1)
           cd "$(dirname "$PROJECT_FILE")"
-          gradle assembleDebug --stacktrace
+          gradle assembleDebug -Pandroid.useAndroidX=true --stacktrace
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
