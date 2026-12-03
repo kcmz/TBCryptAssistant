@@ -5,6 +5,9 @@ on:
   push:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-24.04
@@ -25,10 +28,12 @@ jobs:
             echo "Android SDK 35 is ready"
           else
             SDKMANAGER=$(find "$ANDROID_HOME" -type f -name sdkmanager | head -n 1)
+
             if [ -z "$SDKMANAGER" ]; then
               echo "SDK Manager not found"
               exit 1
             fi
+
             "$SDKMANAGER" "platforms;android-35" "build-tools;35.0.0"
           fi
 
@@ -37,12 +42,12 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Extract project v0.5
+      - name: Extract project v0.6
         run: |
           mkdir -p source
-          unzip -o TBCryptAssistant-v0.5.zip -d source
+          unzip -o TBCryptAssistant-v0.6.zip -d source
 
-      - name: Build APK
+      - name: Build Release APK
         run: |
           PROJECT_FILE=$(find source -type f \( -name settings.gradle -o -name settings.gradle.kts \) | head -n 1)
 
@@ -53,25 +58,71 @@ jobs:
 
           cd "$(dirname "$PROJECT_FILE")"
 
-          gradle assembleDebug \
+          gradle assembleRelease \
             -Pandroid.useAndroidX=true \
             --stacktrace
 
-      - name: Prepare APK
+      - name: Prepare signing key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
         run: |
-          APK=$(find source -name app-debug.apk | head -n 1)
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "KEYSTORE_BASE64 secret is missing"
+            exit 1
+          fi
+
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/release.jks"
+          chmod 600 "$RUNNER_TEMP/release.jks"
+
+      - name: Sign Release APK
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          APK=$(find source -name '*-release-unsigned.apk' | head -n 1)
 
           if [ -z "$APK" ]; then
-            echo "APK not found"
+            echo "Unsigned APK not found"
             exit 1
           fi
 
           mkdir -p release
-          cp "$APK" release/TBCryptAssistant-v0.5.apk
+
+          TOOLS="$ANDROID_HOME/build-tools/35.0.0"
+
+          "$TOOLS/zipalign" -f -p 4 \
+            "$APK" "$RUNNER_TEMP/aligned.apk"
+
+          "$TOOLS/apksigner" sign \
+            --ks "$RUNNER_TEMP/release.jks" \
+            --ks-key-alias "$KEY_ALIAS" \
+            --ks-pass env:KEYSTORE_PASSWORD \
+            --key-pass env:KEY_PASSWORD \
+            --out release/TBCryptAssistant-v0.6.apk \
+            "$RUNNER_TEMP/aligned.apk"
+
+      - name: Verify APK Signature
+        run: |
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify \
+            --verbose \
+            --print-certs \
+            release/TBCryptAssistant-v0.6.apk
+
+      - name: Generate SHA256
+        run: |
+          cd release
+          sha256sum TBCryptAssistant-v0.6.apk > SHA256.txt
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: TBCryptAssistant-v0.5-APK
-          path: release/TBCryptAssistant-v0.5.apk
+          name: TBCryptAssistant-v0.6-APK
+          path: release/
           if-no-files-found: error
+
+      - name: Cleanup signing key
+        if: always()
+        run: |
+          rm -f "$RUNNER_TEMP/release.jks"
+          rm -f "$RUNNER_TEMP/aligned.apk"
