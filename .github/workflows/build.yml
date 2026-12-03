@@ -40,10 +40,22 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Extract project v0.9
+      - name: Extract latest project
         run: |
+          ZIP=$(find . -maxdepth 1 -type f -name 'TBCryptAssistant-v*.zip' | sort -V | tail -n 1)
+
+          if [ -z "$ZIP" ]; then
+            echo "Project ZIP not found"
+            exit 1
+          fi
+
+          VERSION=$(basename "$ZIP" .zip)
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+
+          echo "Building $VERSION"
+
           mkdir -p source
-          unzip -o TBCryptAssistant-v0.9.zip -d source
+          unzip -o "$ZIP" -d source
 
       - name: Prepare signing key
         env:
@@ -87,24 +99,24 @@ jobs:
           fi
 
           mkdir -p release
-          cp "$APK" release/TBCryptAssistant-v0.9.apk
+          cp "$APK" "release/$VERSION.apk"
 
       - name: Verify APK Signature
         run: |
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify \
             --verbose \
             --print-certs \
-            release/TBCryptAssistant-v0.9.apk
+            "release/$VERSION.apk"
 
       - name: Generate SHA256
         run: |
           cd release
-          sha256sum TBCryptAssistant-v0.9.apk > SHA256.txt
+          sha256sum "$VERSION.apk" > SHA256.txt
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: TBCryptAssistant-v0.9-APK
+          name: ${{ env.VERSION }}-APK
           path: release/
           if-no-files-found: error
 
