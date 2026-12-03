@@ -24,16 +24,8 @@ jobs:
 
       - name: Check Android SDK
         run: |
-          if [ -f "$ANDROID_HOME/platforms/android-35/android.jar" ] && [ -x "$ANDROID_HOME/build-tools/35.0.0/aapt2" ]; then
-            echo "Android SDK 35 is ready"
-          else
+          if [ ! -f "$ANDROID_HOME/platforms/android-35/android.jar" ] || [ ! -x "$ANDROID_HOME/build-tools/35.0.0/aapt2" ]; then
             SDKMANAGER=$(find "$ANDROID_HOME" -type f -name sdkmanager | head -n 1)
-
-            if [ -z "$SDKMANAGER" ]; then
-              echo "SDK Manager not found"
-              exit 1
-            fi
-
             "$SDKMANAGER" "platforms;android-35" "build-tools;35.0.0"
           fi
 
@@ -42,12 +34,29 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Extract project v0.6
+      - name: Extract project
         run: |
           mkdir -p source
           unzip -o TBCryptAssistant-v0.6.zip -d source
 
-      - name: Build Release APK
+      - name: Prepare signing key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "KEYSTORE_BASE64 secret is missing"
+            exit 1
+          fi
+
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/release.jks"
+          chmod 600 "$RUNNER_TEMP/release.jks"
+
+      - name: Build signed Release APK
+        env:
+          TB_KEYSTORE: ${{ runner.temp }}/release.jks
+          TB_STORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          TB_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          TB_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           PROJECT_FILE=$(find source -type f \( -name settings.gradle -o -name settings.gradle.kts \) | head -n 1)
 
@@ -62,45 +71,17 @@ jobs:
             -Pandroid.useAndroidX=true \
             --stacktrace
 
-      - name: Prepare signing key
-        env:
-          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+      - name: Prepare APK
         run: |
-          if [ -z "$KEYSTORE_BASE64" ]; then
-            echo "KEYSTORE_BASE64 secret is missing"
-            exit 1
-          fi
-
-          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/release.jks"
-          chmod 600 "$RUNNER_TEMP/release.jks"
-
-      - name: Sign Release APK
-        env:
-          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        run: |
-          APK=$(find source -name '*-release-unsigned.apk' | head -n 1)
+          APK=$(find source -name app-release.apk | head -n 1)
 
           if [ -z "$APK" ]; then
-            echo "Unsigned APK not found"
+            echo "Release APK not found"
             exit 1
           fi
 
           mkdir -p release
-
-          TOOLS="$ANDROID_HOME/build-tools/35.0.0"
-
-          "$TOOLS/zipalign" -f -p 4 \
-            "$APK" "$RUNNER_TEMP/aligned.apk"
-
-          "$TOOLS/apksigner" sign \
-            --ks "$RUNNER_TEMP/release.jks" \
-            --ks-key-alias "$KEY_ALIAS" \
-            --ks-pass env:KEYSTORE_PASSWORD \
-            --key-pass env:KEY_PASSWORD \
-            --out release/TBCryptAssistant-v0.6.apk \
-            "$RUNNER_TEMP/aligned.apk"
+          cp "$APK" release/TBCryptAssistant-v0.6.apk
 
       - name: Verify APK Signature
         run: |
@@ -125,4 +106,3 @@ jobs:
         if: always()
         run: |
           rm -f "$RUNNER_TEMP/release.jks"
-          rm -f "$RUNNER_TEMP/aligned.apk"
