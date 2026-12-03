@@ -26,6 +26,12 @@ jobs:
         run: |
           if [ ! -f "$ANDROID_HOME/platforms/android-35/android.jar" ] || [ ! -x "$ANDROID_HOME/build-tools/35.0.0/aapt2" ]; then
             SDKMANAGER=$(find "$ANDROID_HOME" -type f -name sdkmanager | head -n 1)
+
+            if [ -z "$SDKMANAGER" ]; then
+              echo "SDK Manager not found"
+              exit 1
+            fi
+
             "$SDKMANAGER" "platforms;android-35" "build-tools;35.0.0"
           fi
 
@@ -34,10 +40,10 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Extract project
+      - name: Extract project v0.7
         run: |
           mkdir -p source
-          unzip -o TBCryptAssistant-v0.6.zip -d source
+          unzip -o TBCryptAssistant-v0.7.zip -d source
 
       - name: Prepare signing key
         env:
@@ -81,24 +87,24 @@ jobs:
           fi
 
           mkdir -p release
-          cp "$APK" release/TBCryptAssistant-v0.6.apk
+          cp "$APK" release/TBCryptAssistant-v0.7.apk
 
       - name: Verify APK Signature
         run: |
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify \
             --verbose \
             --print-certs \
-            release/TBCryptAssistant-v0.6.apk
+            release/TBCryptAssistant-v0.7.apk
 
       - name: Generate SHA256
         run: |
           cd release
-          sha256sum TBCryptAssistant-v0.6.apk > SHA256.txt
+          sha256sum TBCryptAssistant-v0.7.apk > SHA256.txt
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: TBCryptAssistant-v0.6-APK
+          name: TBCryptAssistant-v0.7-APK
           path: release/
           if-no-files-found: error
 
