@@ -1,3 +1,4 @@
+
 name: Build Android APK
 
 on:
@@ -6,7 +7,11 @@ on:
     branches: [main]
 
 permissions:
-  contents: read
+  contents: write
+
+concurrency:
+  group: android-apk-release
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -51,6 +56,9 @@ jobs:
 
           VERSION=$(basename "$ZIP" .zip)
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+
+          TAG="${VERSION#TBCryptAssistant-}"
+          echo "RELEASE_TAG=${TAG}-build.${GITHUB_RUN_NUMBER}.${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_ENV"
 
           echo "Building $VERSION"
 
@@ -99,26 +107,39 @@ jobs:
           fi
 
           mkdir -p release
-          cp "$APK" "release/$VERSION.apk"
+          cp "$APK" "release/TBCryptAssistant.apk"
 
       - name: Verify APK Signature
         run: |
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify \
             --verbose \
             --print-certs \
-            "release/$VERSION.apk"
+            "release/TBCryptAssistant.apk"
 
       - name: Generate SHA256
         run: |
           cd release
-          sha256sum "$VERSION.apk" > SHA256.txt
+          sha256sum TBCryptAssistant.apk > SHA256.txt
 
-      - name: Upload APK
+      - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: ${{ env.VERSION }}-APK
           path: release/
           if-no-files-found: error
+
+      - name: Publish GitHub Release
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "$RELEASE_TAG" \
+            release/TBCryptAssistant.apk \
+            release/SHA256.txt \
+            --target "$GITHUB_SHA" \
+            --title "$VERSION" \
+            --notes "Automatically built and signed Android APK." \
+            --latest
 
       - name: Cleanup signing key
         if: always()
