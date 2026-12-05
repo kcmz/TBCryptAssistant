@@ -1,5 +1,8 @@
 # TB Crypt Assistant
 
+download apk
+https://github.com/kcmz/TBCryptAssistant/actions/runs/47555286163/artifacts/15947790771
+
 **Sürüm:** 0.30 · **Platform:** Android 11+ (API 30) · **Durum:** Deneysel geliştirme
 
 Total Battle oyununda sıradan mahzenlerin bulunması, Carter ve Tengel ile keşif başlatılması ve sefer hızlandırıcılarının kullanılması için geliştirilmiş Android yardımcı uygulaması. Oyunla resmi bir entegrasyonu yoktur; ekran görüntüsü, OCR ve erişilebilirlik dokunuşları kullanır. Oyun kurallarının otomasyona izin verip vermediğini kontrol edin. Hesap yaptırımı ve yanlış işlem riski vardır.
