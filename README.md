@@ -1,7 +1,14 @@
 # TB Crypt Assistant
 
-download apk
-https://github.com/kcmz/TBCryptAssistant/actions/runs/47555286163/artifacts/15947790771
+
+## 📥 Güncel Android APK
+
+[![GÜNCEL APK İNDİR](https://img.shields.io/badge/GÜNCEL_APK-İNDİR-green?style=for-the-badge&logo=android)](https://github.com/kcmz/TBCryptAssistant/releases/latest/download/TBCryptAssistant.apk)
+
+[![Sürüm Geçmişi](https://img.shields.io/github/v/release/kcmz/TBCryptAssistant?label=Son%20Sürüm&color=orange)](https://github.com/kcmz/TBCryptAssistant/releases)
+
+APK otomatik olarak derlenir, imzalanır ve yayınlanır.
+
 
 **Sürüm:** 0.30 · **Platform:** Android 11+ (API 30) · **Durum:** Deneysel geliştirme
 
