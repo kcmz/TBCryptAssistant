@@ -1,29 +1,23 @@
-# TB Crypt Assistant
+Total Battle için **Android** otomasyon ve topluluk yardımcısı.
 
-Total Battle oynarken mahzen keşiflerini ve malzeme birleştirme işlemlerini otomatikleştiren, oyun topluluğunla bağlantıda kalmanı sağlayan **Android** yardımcısı.
+> Resmi Total Battle uygulaması değildir; geliştirme aşamasındadır. Kullanım koşullarını kontrol edin ve ilk denemelerde işlemleri gözlemleyin.
 
-> **Not:** Total Battle'ın resmi uygulaması değildir. Uygulama geliştirme aşamasındadır; otomasyon kullanmadan önce oyunun kullanım koşullarını incele ve ilk denemelerde işlemleri gözlemle.
+## Özellikler
 
----
+* **🏰 Otomatik Mahzen:** 5–35 seviye aralığı, Carter/Tengel seçimi, gözetleme kulesi filtresi, VIP hızlandırma/bekleme süreleri ve harita kurtarma.
+* **💎 Otomatik Birleştirme:** Her 4 malzemeden 1 üst kalite planlar; kalite sütunlarını tarar, kaydırır, en yüksek kaliteyi korur ve hızı `50–1000 ms` arasında ayarlar.
+* **💬 Topluluk ve Sohbet:** Google veya e-posta/şifre girişi, duyurular, canlı mesajlaşma ve aktif oturum/Firebase açıkken bildirimler *(uygulama tamamen kapalıyken bildirim henüz yok)*.
 
-## Temel Özellikler
+## Kurulum ve Kullanım
 
-* **🏰 Otomatik Mahzen Keşfi:** 5–35 seviyeleri arasından hedef aralığı seç; Carter ve isteğe bağlı olarak Tengel ile sıradan mahzenlere sefer düzenle. Gözetleme kulesi filtresi, VIP hızlandırma/bekleme süreleri ve beklenmeyen ekran/reklamlardan kontrollü harita kurtarma içerir.
-* **💎 Otomatik Malzeme Birleştirme:** Malzeme adetlerini okuyarak her 4 malzemeden bir üst kalite planlar. Kalite sütunlarını tarar, gerektiğinde kaydırır, en yüksek kaliteyi korur (altın veya toplu birleştirme hedeflemez) ve hızı 50–1000 ms arasında ayarlamana izin verir.
-* **💬 Topluluk ve Mesajlaşma:** Google hesabı veya e-posta/şifre ile giriş yap; duyuruları ve canlı sohbeti takip et, mesaj gönder ve aktif oturum/Firebase bağlantısı açıkken Android bildirimlerini al *(uygulama tamamen kapalıyken arka plan push bildirimi henüz desteklenmiyor)*.
+1. APK'yı kurun ve giriş yapın *(aktif üyelik gerekir)*.
+2. **Erişilebilirlik Hizmeti** ve gerekirse **Bildirim İzni** verin.
+3. **Mahzen** veya **Malzeme Birleştir** görevini seçip ayarlayın.
+4. **Total Battle**'ı açın; mahzen için haritada, birleştirme için **Malzemeler** ekranında panelden başlatın.
 
----
+## Kontrol Paneli
 
-## Nasıl Kullanılır?
-
-1. Güncel APK dosyasını indir ve Android cihazına kur.
-2. Mevcut hesabınla giriş yap (topluluk ve görev erişimi için aktif üyelik gerekir).
-3. Görevler için **Android Erişilebilirlik Hizmeti**ni, bildirimler için **Bildirim İzni**ni etkinleştir.
-4. **Mahzen** veya **Malzeme Birleştir** görevini seçip ayarlarını yapılandır.
-5. **Total Battle**'ı aç; mahzen için haritada, birleştirme için **Malzemeler** ekranında kontrol panelinden görevi başlat.
-
----
-
+Kayan panel küçültülmüş açılır ve `⠿` tutamağından sürüklenir:
 ## Kontrol Paneli ve Tuşları
 
 Kayan kontrol paneli açıldığında küçültülmüş başlar; altı noktalı tutamaktan sürüklenerek taşınabilir.
@@ -42,21 +36,9 @@ Kayan kontrol paneli açıldığında küçültülmüş başlar; altı noktalı 
 
 > *Malzeme birleştirme sırasında panel otomatik küçülür; çalışırken genişletilirse görev duraklatılır.*
 
----
+## Gereksinimler ve Bağlantılar
 
-## Ana Ekran ve Ayarlar Özeti
+* **Android 11+**, internet bağlantısı ve ekran okuma/dokunma otomasyonu için **Erişilebilirlik Hizmeti** gerekir.
+* APK'lar GitHub Actions ile derlenip yayınlanır; sürüm bilgisi Firebase üzerinden de kontrol edilebilir.
 
-* **Ana Ekran:** Görev seçimi (`Mahzen` / `Malzeme Birleştir`), `Total Battle Aç`, `Paneli aç`, `Ayarlar`, `Duyurular / Mesajlar`, `Gönder`, `Mesaj bildirimleri`, `Güncelleme kontrolü`, `Çıkış yap`, `Kapat / İptal`, `Erişilebilirlik ayarları`, `Uygulama bilgileri` ve `İzinleri tekrar kontrol et`.
-* **Ayarlar:**
-  * **Genel:** Uygulama ve çalışma bilgileri.
-  * **Mahzen:** Min/maks seviye, en yakın mahzen, VIP durumu, komutanlar, hızlandırıcılar ve `0,5–5 sn` (`0,1 sn` adımlı) bekleme süreleri.
-  * **Birleştir:** Tıklamalar arası bekleme süresi (`50–1000 ms` kaydırma çubuğu; `100`, `250`, `500 ms` hazır seçenekler).
-  * **Alt Kontroller:** `↺ Sıfırla` (sekme ayarlarını varsayılana döndürür), `✓ Kaydet`, `✕` (kaydetmeden kapat).
-
----
-
-## Gereksinimler ve Güncellemeler
-
-* **Gereksinimler:** Android 11 ve üzeri, sohbet/giriş için internet bağlantısı, ekran okuma ve dokunma/kaydırma otomasyonu için Erişilebilirlik Hizmeti. Ekran çözünürlüğü, OCR okumaları ve oyun güncellemeleri performansı etkileyebilir.
-* **İndirme ve Güncellemeler:** APK, GitHub Actions ile derlenip imzalanarak yayınlanır; uygulama ayrıca Firebase üzerinden sürüm bilgilerini kontrol edebilir.
   * [Güncel APK](#) · [Tüm Sürümler](#) · [Sorun ve Öneriler](#)
