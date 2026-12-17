@@ -8,12 +8,22 @@ Total Battle için **Android** otomasyon ve topluluk yardımcısı.
 * **💎 Otomatik Birleştirme:** Her 4 malzemeden 1 üst kalite planlar; kalite sütunlarını tarar, kaydırır, en yüksek kaliteyi korur ve hızı `50–1000 ms` arasında ayarlar.
 * **💬 Topluluk ve Sohbet:** Google veya e-posta/şifre girişi, duyurular, canlı mesajlaşma ve aktif oturum/Firebase açıkken bildirimler *(uygulama tamamen kapalıyken bildirim henüz yok)*.
 
-## Kurulum ve Kullanım
+* ** Kurulum ve Kullanım
+APK dosyasını indirin ve yükleyin.
+Uygulamayı Play Store dışından yüklüyorsanız, tarayıcınıza veya dosya yöneticinize Bilinmeyen uygulamaları yükle izni vermeniz gerekir.
+Hesabınızla giriş yapın.
+Topluluk özelliklerine ve görevlere erişebilmek için aktif üyeliğinizin bulunması gerekir.
+Erişilebilirlik Hizmeti'ni etkinleştirin.
+Android cihazınızda Ayarlar > Erişilebilirlik > İndirilen uygulamalar / Yüklü hizmetler bölümüne gidin. Uygulamayı seçerek Erişilebilirlik Hizmeti'ni etkinleştirin.
 
-1. APK'yı kurun ve giriş yapın *(aktif üyelik gerekir)*.
-2. **Erişilebilirlik Hizmeti** ve gerekirse **Bildirim İzni** verin.
-3. **Mahzen** veya **Malzeme Birleştir** görevini seçip ayarlayın.
-4. **Total Battle**'ı açın; mahzen için haritada, birleştirme için **Malzemeler** ekranında panelden başlatın.
+Android sürümünüze bağlı olarak Kısıtlanmış ayarlara izin ver seçeneğini etkinleştirmeniz gerekebilir. Ayrıca uygulama talep ederse Bildirim iznini de verin.
+
+Görevi seçin ve yapılandırın.
+Uygulama içerisinden Mahzen veya Malzeme Birleştirme görevini seçin ve gerekli ayarları yapın.
+Total Battle oyununu başlatın.
+Mahzen: Oyun haritasını açın ve uygulamanın kontrol panelinden görevi başlatın.
+Malzeme Birleştirme: Oyundaki Malzemeler ekranını açın ve uygulamanın kontrol panelinden işlemi başlatın.
+Not: Görevlerin düzgün çalışabilmesi için gerekli izinlerin verilmiş ve ilgili oyun ekranının açık olması gerekir.
 
 ## Kontrol Paneli
 
