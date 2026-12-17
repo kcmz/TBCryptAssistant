@@ -1,3 +1,5 @@
+# TB Crypt Assistant
+
 Total Battle için **Android** otomasyon ve topluluk yardımcısı.
 
 > Resmi Total Battle uygulaması değildir; geliştirme aşamasındadır. Kullanım koşullarını kontrol edin ve ilk denemelerde işlemleri gözlemleyin.
@@ -8,26 +10,14 @@ Total Battle için **Android** otomasyon ve topluluk yardımcısı.
 * **💎 Otomatik Birleştirme:** Her 4 malzemeden 1 üst kalite planlar; kalite sütunlarını tarar, kaydırır, en yüksek kaliteyi korur ve hızı `50–1000 ms` arasında ayarlar.
 * **💬 Topluluk ve Sohbet:** Google veya e-posta/şifre girişi, duyurular, canlı mesajlaşma ve aktif oturum/Firebase açıkken bildirimler *(uygulama tamamen kapalıyken bildirim henüz yok)*.
 
-* ** Kurulum ve Kullanım
-APK dosyasını indirin ve yükleyin.
-Uygulamayı Play Store dışından yüklüyorsanız, tarayıcınıza veya dosya yöneticinize Bilinmeyen uygulamaları yükle izni vermeniz gerekir.
-Hesabınızla giriş yapın.
-Topluluk özelliklerine ve görevlere erişebilmek için aktif üyeliğinizin bulunması gerekir.
-Erişilebilirlik Hizmeti'ni etkinleştirin.
-Android cihazınızda Ayarlar > Erişilebilirlik > İndirilen uygulamalar / Yüklü hizmetler bölümüne gidin. Uygulamayı seçerek Erişilebilirlik Hizmeti'ni etkinleştirin.
+## Kurulum ve Kullanım
 
-Android sürümünüze bağlı olarak Kısıtlanmış ayarlara izin ver seçeneğini etkinleştirmeniz gerekebilir. Ayrıca uygulama talep ederse Bildirim iznini de verin.
+1. **APK'yı indirin ve yükleyin:** Play Store dışı kurulum için tarayıcınıza veya dosya yöneticinize **Bilinmeyen uygulamaları yükle** izni verin.
+2. **Hesabınızla giriş yapın:** Topluluk özelliklerine ve görevlere erişmek için aktif üyelik gerekir.
+3. **Erişilebilirlik Hizmeti'ni etkinleştirin:** **Ayarlar > Erişilebilirlik > İndirilen uygulamalar / Yüklü hizmetler** yolundan uygulamayı seçip açın. Android sürümüne göre **Kısıtlanmış ayarlara izin ver** seçeneğini açmanız ve istenirse **Bildirim izni** vermeniz gerekebilir.
+4. **Görevi seçin ve ayarlayın:** Uygulama içinden **Mahzen** veya **Malzeme Birleştir** görevini seçip seçenekleri yapılandırın.
+5. **Total Battle'ı açıp başlatın:** Mahzen için **haritada**, birleştirme için **Malzemeler** ekranında kontrol panelinden görevi başlatın. *(İzinlerin açık ve doğru oyun ekranının görünür olduğundan emin olun.)*
 
-Görevi seçin ve yapılandırın.
-Uygulama içerisinden Mahzen veya Malzeme Birleştirme görevini seçin ve gerekli ayarları yapın.
-Total Battle oyununu başlatın.
-Mahzen: Oyun haritasını açın ve uygulamanın kontrol panelinden görevi başlatın.
-Malzeme Birleştirme: Oyundaki Malzemeler ekranını açın ve uygulamanın kontrol panelinden işlemi başlatın.
-Not: Görevlerin düzgün çalışabilmesi için gerekli izinlerin verilmiş ve ilgili oyun ekranının açık olması gerekir.
-
-## Kontrol Paneli
-
-Kayan panel küçültülmüş açılır ve `⠿` tutamağından sürüklenir:
 ## Kontrol Paneli ve Tuşları
 
 Kayan kontrol paneli açıldığında küçültülmüş başlar; altı noktalı tutamaktan sürüklenerek taşınabilir.
@@ -51,4 +41,4 @@ Kayan kontrol paneli açıldığında küçültülmüş başlar; altı noktalı 
 * **Android 11+**, internet bağlantısı ve ekran okuma/dokunma otomasyonu için **Erişilebilirlik Hizmeti** gerekir.
 * APK'lar GitHub Actions ile derlenip yayınlanır; sürüm bilgisi Firebase üzerinden de kontrol edilebilir.
 
-  * [Güncel APK](#) · [Tüm Sürümler](#) · [Sorun ve Öneriler](#)
+[Güncel APK](#) · [Tüm Sürümler](#) · [Sorun ve Öneriler](#)
