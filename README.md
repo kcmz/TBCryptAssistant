@@ -1,6 +1,6 @@
 # TB Crypt Assistant
 
-**Sürüm:** 0.103 · **Platform:** Android 11+ (API 30) · **Durum:** Deneysel geliştirme
+**Platform:** Android 11+ (API 30) · **Durum:** Deneysel geliştirme
 
 ## 📥 Güncel Android APK
 
