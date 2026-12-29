@@ -8,5 +8,22 @@
 
 [![Sürüm Geçmişi](https://img.shields.io/github/v/release/kcmz/TBCryptAssistant?label=Son%20Sürüm&color=orange)](https://github.com/kcmz/TBCryptAssistant/releases)
 
-## 1. Amaç ve kapsam
-...
+Kurulum
+
+1. Yukarıdaki bağlantıya dokun, dosyayı indir
+2. İnen dosyayı aç, Yükle'ye bas. Telefon sorarsa bu kaynaktan yüklemeye izin ver.
+3. Uygulamayı aç, giriş yap.
+4. İzni aç → Kabul ediyorum → listeden TB Crypt Assistant'ı aç.
+5. 🎮 Oyun'a bas. Panelde Başlat'a dokun.
+
+Takılırsan
+
+İzin anahtarı gri: Uygulamada Uygulama bilgileri → sağ üstte ⋮ → Kısıtlanmış ayarlara izin ver. Sonra 4. adımı yinele.
+
+"Uygulama engellendi" uyarısı: Uygulama ekrana dokunmak için (otomasyon) erişilebilirlik izni ister. Google, tarayıcıdan indirilen böyle uygulamaları engelleyebilir. Uyarıda Yine de yükle varsa kullanabilirsin. Yoksa ekran görüntüsünü bize gönder.
+
+Güncelleme: Eski sürümü silme, yenisini üzerine yükle.
+
+Bilmen gerekenler
+• Ekran görüntüleri telefonda okunur, internete gönderilmez. 
+• Total Battle'ın resmî uygulaması değildir
